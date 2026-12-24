@@ -2,7 +2,7 @@
 
 | Phase | Milestone | Status | Notes |
 | :--- | :--- | :--- | :--- |
-| 1 | Project scaffold (Next.js App Router, Tailwind CSS, Supabase client, Vercel link) | Pending | — |
+| 1 | Project scaffold (Next.js App Router, Tailwind CSS, Supabase client, Vercel link) | In Review | PR pending verification |
 | 2 | Database schema & Row Level Security (`supabase/migrations/`) | Pending | — |
 | 3 | Base responsive UI shell (desktop & mobile layout + navigation) | Pending | — |
 | 4 | Authentication & role-based access (`Admin`, `Manager`, `Member`) | Pending | — |
