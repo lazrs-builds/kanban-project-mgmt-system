@@ -1,20 +1,19 @@
-﻿# Update Log
+# Update Log
 
 Brief technical record of each merged change so contributors can review what changed and what comes next.
 
 ---
 
-## Phase 1 — Project Scaffold & Supabase Wiring
-- **Summary:** Scaffolded Next.js (App Router, TypeScript, ESLint, `src/` directory) with Tailwind CSS, installed `@supabase/supabase-js` and `@supabase/ssr`, added browser/server Supabase client helpers, added `/api/health`, and replaced the default starter page with a neutral placeholder.
-- **Key files added/updated:** `package.json`, `next.config.ts`, `tsconfig.json`, `src/lib/supabase/client.ts`, `src/lib/supabase/server.ts`, `src/app/api/health/route.ts`, `src/app/page.tsx`, `CHANGELOG.md`, `docs/ROADMAP.md`, `docs/UPDATE_LOG.md`
+## Part 1 — Database Schema, UI Shell & Auth
+- **Summary:** Completed all Part 1 foundations: PostgreSQL schema + RLS migration applied in Supabase, responsive desktop/mobile UI shell with theme toggle, Supabase Auth sign-up/login/sign-out flows with Next.js 16 `proxy.ts` session guard, and clean placeholder pages for Part 2 & Part 3 routes.
+- **Key files added/updated:** `supabase/migrations/001_initial_schema.sql`, `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/components/AppShell.tsx`, `src/components/ThemeToggle.tsx`, `src/lib/supabase/proxy.ts`, `src/proxy.ts`, `src/app/auth/callback/route.ts`, `src/app/login/page.tsx`, `src/app/signup/page.tsx`, `src/app/board/page.tsx`, `src/app/deadlines/page.tsx`, `src/app/documents/page.tsx`, `src/app/admin/page.tsx`, `CHANGELOG.md`, `docs/ROADMAP.md`, `docs/UPDATE_LOG.md`
 - **Dependencies / env vars / migrations:**
-  - Packages added: `@supabase/supabase-js`, `@supabase/ssr`
-  - Env vars needed in `.env.local` and Vercel: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (leave `CRON_SECRET` / `RESEND_API_KEY` empty until Phase 8)
-  - SQL migrations: None yet
-- **Next milestone:** Phase 2 — create PostgreSQL schema and Row Level Security policies in `supabase/migrations/`.
+  - Packages added: None (uses existing `@supabase/supabase-js` & `@supabase/ssr`).
+  - Env vars: Existing 3 Supabase vars (`CRON_SECRET` and `RESEND_API_KEY` remain blank until Part 3).
+  - SQL migration applied: `supabase/migrations/001_initial_schema.sql` (7 tables with RLS enabled; `tasks` & `announcements` added to Realtime).
+- **Important notes:** Theme colors live as CSS variables in `src/app/globals.css` and can be swapped in one place later. First admin account must be promoted once in Supabase SQL Editor (`update public.profiles set role = 'admin' where email = '...';`).
+- **Next milestone:** **Part 2** — Admin group management & dashboard, drag-and-drop Kanban board & task CRUD with realtime sync, and `Upcoming` / `Due Today` / `Overdue` deadline views.
 
-## Baseline — Repository Initialization
-- **Summary:** Added repository layout, `.gitignore`, `.env.example`, pull request template, `README.md`, `CHANGELOG.md`, `docs/ROADMAP.md`, and `docs/UPDATE_LOG.md`.
-- **Files added:** `.gitignore`, `.env.example`, `.github/pull_request_template.md`, `README.md`, `CHANGELOG.md`, `docs/ROADMAP.md`, `docs/UPDATE_LOG.md`, `supabase/migrations/.gitkeep`
-- **Dependencies / env vars / migrations:** None yet.
-- **Next milestone:** Phase 1 — scaffold Next.js App Router, Tailwind CSS, Supabase client helpers, and Vercel connection.
+## Phase 1 (Initial) — Project Scaffold & Supabase Wiring
+- **Summary:** Scaffolded Next.js 16 (App Router, TypeScript, ESLint, `src/`), Tailwind CSS, `@supabase/supabase-js`, `@supabase/ssr`, Supabase client helpers, `/api/health`, and Vercel connection.
+- **Next milestone:** Completed in Part 1 above.
