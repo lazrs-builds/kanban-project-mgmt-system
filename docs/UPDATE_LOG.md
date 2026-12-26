@@ -17,3 +17,13 @@ Brief technical record of each merged change so contributors can review what cha
 ## Phase 1 (Initial) — Project Scaffold & Supabase Wiring
 - **Summary:** Scaffolded Next.js 16 (App Router, TypeScript, ESLint, `src/`), Tailwind CSS, `@supabase/supabase-js`, `@supabase/ssr`, Supabase client helpers, `/api/health`, and Vercel connection.
 - **Next milestone:** Completed in Part 1 above.
+
+## Part 2 — Groups, Kanban Board & Deadlines
+- **Summary:** Completed all Part 2 features: admin-gated group/project/role management and overview dashboard, project-scoped drag-and-drop Kanban board with full task CRUD and live Supabase Realtime sync, and `Overdue` / `Due Today` / `Upcoming` deadline tracking views.
+- **Key files added/updated:** `src/app/admin/page.tsx`, `src/app/board/page.tsx`, `src/app/deadlines/page.tsx`, `package.json`, `package-lock.json`, `CHANGELOG.md`, `docs/ROADMAP.md`, `docs/UPDATE_LOG.md`
+- **Dependencies / env vars / migrations:**
+  - Packages added: `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities`.
+  - Env vars: No changes (`CRON_SECRET` and `RESEND_API_KEY` remain blank until Part 3).
+  - SQL migration applied: None (uses existing `001_initial_schema.sql` tables, RLS policies, and `public.tasks` Realtime publication).
+- **Important notes:** All date comparisons (`Date.now()` / `new Date()`) are deferred into `useEffect` to stay compatible with Next.js 16 prerendering. Groups require 2+ members, and Kanban task assignees automatically filter to members of the selected project's assigned group.
+- **Next milestone:** **Part 3** — Announcements, Documents & Launch (daily Vercel Cron deadline alerts, private Supabase Storage document sharing, and final QA/launch).
