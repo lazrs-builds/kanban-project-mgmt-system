@@ -16,3 +16,8 @@ All notable changes to this project are documented here (newest first).
   - **Admin & Groups (`/admin`)**: Overview dashboard with completion progress bars, reusable group CRUD (2+ members), project CRUD with group assignment, and user role management (`admin`, `manager`, `member`).
   - **Kanban Board (`/board`)**: Project selector, drag-and-drop columns (`To Do`, `In Progress`, `Review`, `Done`) powered by `@dnd-kit`, task CRUD modal with group-filtered assignees, and live Supabase Realtime sync.
   - **Deadlines (`/deadlines`)**: Filtered views for **Overdue**, **Due Today**, and **Upcoming** open tasks with WCAG-friendly status/priority badges and quick links to `/board`.
+
+### Added
+- **Part 3 (Completed):**
+  - **Automated Deadline Alerts & Live Banners**: Added daily Vercel Cron endpoint (`src/app/api/cron/deadlines/route.ts`, `vercel.json`) protected by `CRON_SECRET` to sync `approaching` (within 48h) and `overdue` announcements, plus live Supabase Realtime dismissible banners (`src/components/AnnouncementBanner.tsx`).
+  - **Documents Sharing (`/documents`)**: Added private Supabase Storage bucket and RLS policies (`supabase/migrations/002_storage_documents.sql`), private file uploads with time-limited signed URLs, external link sharing, optional task association, project filtering, and RLS-enforced deletion.

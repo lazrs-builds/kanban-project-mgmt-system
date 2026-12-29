@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { ThemeToggle } from "./ThemeToggle";
+import { AnnouncementBanner } from "./AnnouncementBanner";
 
 const NAV_ITEMS = [
   { href: "/", label: "Overview", icon: "grid" },
@@ -282,6 +283,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
 
         <main className="flex-1 w-full max-w-6xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+          <AnnouncementBanner />
           {children}
         </main>
       </div>
