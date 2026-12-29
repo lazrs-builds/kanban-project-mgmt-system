@@ -27,3 +27,13 @@ Brief technical record of each merged change so contributors can review what cha
   - SQL migration applied: None (uses existing `001_initial_schema.sql` tables, RLS policies, and `public.tasks` Realtime publication).
 - **Important notes:** All date comparisons (`Date.now()` / `new Date()`) are deferred into `useEffect` to stay compatible with Next.js 16 prerendering. Groups require 2+ members, and Kanban task assignees automatically filter to members of the selected project's assigned group.
 - **Next milestone:** **Part 3** — Announcements, Documents & Launch (daily Vercel Cron deadline alerts, private Supabase Storage document sharing, and final QA/launch).
+
+## Part 3 — Announcements, Documents & Launch
+- **Summary:** Completed all Part 3 features: daily Vercel Cron deadline checker with live Realtime dismissible announcement banners, private Supabase Storage bucket with signed URL downloads and external link sharing on `/documents`, and final build/QA verification.
+- **Key files added/updated:** `supabase/migrations/002_storage_documents.sql`, `vercel.json`, `src/app/api/cron/deadlines/route.ts`, `src/lib/supabase/proxy.ts`, `src/components/AnnouncementBanner.tsx`, `src/components/AppShell.tsx`, `src/app/documents/page.tsx`, `CHANGELOG.md`, `docs/ROADMAP.md`, `docs/UPDATE_LOG.md`
+- **Dependencies / env vars / migrations:**
+  - Packages added: None (uses existing `@supabase/supabase-js` & `@supabase/ssr`).
+  - Env vars: Added `CRON_SECRET` to protect `/api/cron/deadlines` (must also be set in Vercel Environment Variables).
+  - SQL migration applied: `supabase/migrations/002_storage_documents.sql` (creates private `project-documents` bucket and project-scoped Storage RLS policies).
+- **Important notes:** `/api/cron/deadlines` is allowlisted in `PUBLIC_PATHS` in `src/lib/supabase/proxy.ts` so Vercel Cron is not redirected to `/login`, while requiring `Authorization: Bearer <CRON_SECRET>`. Announcement banner dismissals persist client-side via `localStorage`.
+- **Next milestone:** Merge Part 3 PR into `main` and trigger final production Vercel deployment.
